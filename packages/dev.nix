@@ -30,6 +30,9 @@ with pkgs; [
   cargo-make
   cargo-audit
 
+  # Lean 4
+  elan
+
   # Go
   go
   golangci-lint
