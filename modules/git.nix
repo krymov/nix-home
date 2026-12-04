@@ -122,7 +122,10 @@ in {
         "__pycache__/" "*.py[cod]" "*$py.class" "*.so" ".Python"
         "env/" "venv/" ".venv/" "pip-log.txt" "pip-delete-this-directory.txt" ".pytest_cache/"
         "target/"
-        "vendor/" "*.test" "*.prof"
+        # no global "vendor/": Go repos that COMMIT vendor get silently half-vendored
+        # on dep upgrades (git add skips new files) — repos that don't commit vendor
+        # already ignore it locally per Go convention
+        "*.test" "*.prof"
         "*.class" "*.jar" "*.war" "*.ear"
         "*.o" "*.a" "*.obj" "*.exe" "*.dll"
         "*.7z" "*.dmg" "*.gz" "*.iso" "*.rar" "*.tar" "*.zip"
